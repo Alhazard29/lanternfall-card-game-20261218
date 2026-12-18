@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — Duel of the Nine Bells</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🏮 LANTERNFALL <span>Duel of the Nine Bells</span></div>
+    <div id="favoredBanner" title="Creatures of the favored suit gain +1 attack when summoned"></div>
+    <div class="topButtons">
+      <button id="helpBtn" type="button">? Rules (H)</button>
+      <button id="muteBtn" type="button">🔊 Sound (M)</button>
+      <button id="restartBtn" type="button">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="keeperRow" class="heroRow"></section>
+  <div id="intentBar"></div>
+  <section id="keeperBoard" class="boardRow"></section>
+  <div id="midline"><span>⚔ lanes clash straight ahead — an empty lane lets the strike through ⚔</span></div>
+  <section id="playerBoard" class="boardRow"></section>
+  <section id="playerRow" class="heroRow"></section>
+
+  <footer id="handBar">
+    <div id="emberBox"></div>
+    <div id="hand"></div>
+    <div id="actions">
+      <button id="burnBtn" type="button">🔥 Burn selected<br><small>+1 Ember, once a turn (B)</small></button>
+      <button id="endTurnBtn" type="button">End turn ⏎<br><small>Space</small></button>
+    </div>
+  </footer>
+  <aside id="logBox"><h3>Chronicle</h3><div id="log"></div></aside>
+  <div id="toast"></div>
+</div>
+
+<div id="titleScreen" class="overlay">
+  <div class="panel titlePanel">
+    <div class="lanternRow">🏮 🔔 🏮</div>
+    <h1>LANTERNFALL</h1>
+    <h2>Duel of the Nine Bells</h2>
+    <p class="tagline">Out-duel the Keeper across three lanes. Ring the bells,
+      ride the favored suit, and keep your lanterns lit.</p>
+    <div class="suitLegend" id="suitLegend"></div>
+    <ul class="howto">
+      <li><b>Summon</b> creatures into lanes — they clash with the enemy straight ahead; an empty lane lets them strike the hero.</li>
+      <li><b>Resonance:</b> play two cards of one suit in a turn and its bell rings — damage or mending.</li>
+      <li><b>Favored suit</b> rotates each round: its creatures land with +1 attack.</li>
+      <li><b>Burn</b> a card once a turn for +1 Ember. Read the <b>Keeper intent</b> bar and counter it.</li>
+    </ul>
+    <div class="difficultyRow" id="difficultyRow">
+      <button type="button" data-diff="spark">🕯 Spark<br><small>Keeper 20 life</small></button>
+      <button type="button" data-diff="keeper" class="chosen">🏮 Keeper<br><small>Keeper 24 life</small></button>
+      <button type="button" data-diff="warden">🗼 Warden<br><small>Keeper 28 life</small></button>
+    </div>
+    <button id="startBtn" type="button">▶ Light the lanterns — play</button>
+    <p class="keys">Mouse: click a card, then a glowing lane or target · Keys: 1–7 pick a card, Q/W/E lane, B burn, Space end turn</p>
+  </div>
+</div>
+
+<div id="endScreen" class="overlay hidden">
+  <div class="panel endPanel">
+    <div id="endArt">🏆</div>
+    <h1 id="endTitle">Victory</h1>
+    <p id="endText"></p>
+    <div id="endStats"></div>
+    <button id="againBtn" type="button">↻ Duel again</button>
+    <button id="menuBtn" type="button">Title screen</button>
+  </div>
+</div>
+
+<div id="helpScreen" class="overlay hidden">
+  <div class="panel helpPanel">
+    <h1>How to play</h1>
+    <ul class="howto">
+      <li>Both heroes start at <b>24 life</b>. Reduce the Keeper to 0 before your lanterns go out.</li>
+      <li>Each turn your <b>Ember</b> refills and grows by 1 (max 8). Cards cost Ember, shown in the orange orb.</li>
+      <li>Creatures fight the enemy in <b>their own lane</b> and take its attack back. No enemy there? They hit the hero.</li>
+      <li><b>Swift</b> attacks at once · <b>Guard</b> is a wall · <b>Venom</b> poisons · <b>Spark</b> pings on summon.</li>
+      <li>Two cards of one suit in a turn = <b>Resonance</b>: Ember/Moon strike for 2, Tide/Thorn mend 3.</li>
+      <li>The <b>favored suit</b> (top banner) rotates ▲ ● ◆ ☾ — its creatures summon with +1 attack.</li>
+      <li><b>Burn</b> one hand card per turn for +1 Ember. Empty deck? Fatigue bites harder each draw.</li>
+      <li>The <b>intent bar</b> tells you the Keeper's plan. Shield up, bounce the giant, or race.</li>
+    </ul>
+    <button id="closeHelpBtn" type="button">Back to the duel</button>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
